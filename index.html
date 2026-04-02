@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Distribuídos - Masterclass Unidade 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #eff6ff;
+            --secondary: #0ea5e9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-soft: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --accent: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 5rem 1rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .container { max-width: 900px; margin: -3rem auto 4rem; padding: 0 1.5rem; }
+
+        article {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        h2 { font-size: 2rem; margin: 2.5rem 0 1rem; color: var(--primary); border-bottom: 2px solid var(--primary-light); padding-bottom: 10px; }
+        p { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-muted); }
+
+        /* Media Elements */
+        .img-box { width:  memes; nunca inclua "memes" aqui
+          width: 100%; border-radius: 15px; margin: 2rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 2rem 0;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        /* Infográfico */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: var(--primary-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .prof-note {
+            background: #fff7ed;
+            border-left: 6px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 3rem; }
+        button { padding: 1rem 2rem; border-radius: 10px; border: none; cursor: pointer; font-weight: 700; transition: 0.3s; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-prev { background: #e2e8f0; color: var(--text-muted); }
+
+        section { display: none; }
+        section.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Masterclass: Sistemas Distribuídos</h1>
+    <p>Guia Completo de Estudo Autônomo - Unidade 1</p>
+</header>
+
+<div class="container">
+    <article>
+        
+        <section id="step1" class="active">
+            <h2>1. Fundamentação e Definição</h2>
+            <p>Um sistema distribuído é uma coleção de computadores independentes que aparecem para o usuário como um <b>sistema único e coerente</b>. Imagine o Google: você faz uma busca e recebe o resultado, mas por trás, milhares de máquinas trabalharam em conjunto.</p>
+            
+            <img src="https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?q=80&w=1000&auto=format&fit=crop" class="img-box" alt="Network Nodes">
+
+            <div class="info-grid">
+                <div class="info-card"><h3>🌐</h3><b>Rede</b><p>Conectividade constante.</p></div>
+                <div class="info-card"><h3>🧩</h3><b>Independência</b><p>Cada nó tem seu OS.</p></div>
+                <div class="info-card"><h3>👁️</h3><b>Transparência</b><p>Parece uma só máquina.</p></div>
+            </div>
+
+            <h3>Videoaula de Introdução</h3>
+            <div class="video-container">
+                <!-- Vídeo: Fundamentos de Sistemas Distribuídos (bem didático, em português) -->
+                <iframe src="https://www.youtube.com/embed/dW_lzLn96z0" 
+                        title="Fundamentos de Sistemas Distribuídos - Introdução" 
+                        allowfullscreen></iframe>
+            </div>
+
+            <div class="nav-buttons">
+                <div></div>
+                <button class="btn-next" onclick="showStep(2)">Próximo: Classificações →</button>
+            </div>
+        </section>
+
+        <section id="step2">
+            <h2>2. Centralizado vs. Distribuído</h2>
+            <p>O grande problema da sua atividade (o supermercado) é o <b>Sistema Centralizado</b>. Quando tudo depende de um só lugar, temos o "Ponto Único de Falha".</p>
+            
+            <div class="prof-note">
+                <b>Dica do Professor:</b> Se o servidor central do supermercado queima, as 3 lojas param de vender. No sistema distribuído, as lojas podem continuar operando com dados locais e sincronizar depois.
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1510511459019-5dee9954889c?q=80&w=1000&auto=format&fit=crop" class="img-box" alt="Data Center">
+
+            <h3>Diferença entre sistema centralizado e distribuído</h3>
+            <div class="video-container">
+                <!-- Vídeo: Sistema Centralizado vs. Sistema Distribuído (explicação clara) -->
+                <iframe src="https://www.youtube.com/embed/WWxl4k4aWyk" 
+                        title="Sistema Centralizado vs. Sistema Distribuído" 
+                        allowfullscreen></iframe>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="showStep(1)">← Anterior</button>
+                <button class="btn-next" onclick="showStep(3)">Próximo: Arquiteturas →</button>
+            </div>
+        </section>
+
+        <section id="step3">
+            <h2>3. Arquitetura Cliente-Servidor e P2P</h2>
+            <p>Como as máquinas conversam? No modelo <b>Cliente-Servidor</b>, o cliente pede e o servidor serve. No <b>Peer-to-Peer (P2P)</b>, todos são iguais.</p>
+
+            <div class="info-grid">
+                <div class="info-card" style="background:#fff;">
+                    <b>Cliente-Servidor</b>
+                    <p>Ideal para bancos e e-commerce.</p>
+                </div>
+                <div class="info-card" style="background:#fff;">
+                    <b>Peer-to-Peer</b>
+                    <p>Ideal para compartilhamento (ex: BitTorrent).</p>
+                </div>
+            </div>
+
+            <h3>Explicação de Arquiteturas</h3>
+            <div class="video-container">
+                <!-- Vídeo: Arquitetura de Redes - Cliente-Servidor e P2P -->
+                <iframe src="https://www.youtube.com/embed/1e7m-3A29C0" 
+                        title="Redes - Cliente-Servidor e P2P" 
+                        allowfullscreen></iframe>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="showStep(2)">← Anterior</button>
+                <button class="btn-next" onclick="showStep(4)">Finalizar Estudo →</button>
+            </div>
+        </section>
+
+        <section id="step4">
+            <h2>4. Preparação para a Atividade</h2>
+            <p>Para resolver a "Parte II" do PDF, foque nestes argumentos:</p>
+            <ul style="margin: 0 0 2rem 2rem; color: var(--text-muted);">
+                <li><b>Arquitetura:</b> Recomende a Distribuída.</li>
+                <li><b>Escalabilidade:</b> Capacidade de crescer adicionando servidores comuns.</li>
+                <li><b>Disponibilidade:</b> O sistema não para se uma máquina falhar.</li>
+                <li><b>Segurança:</b> Desafio de proteger dados em vários locais.</li>
+            </ul>
+
+            <div class="prof-note" style="background: #f0fdf4; border-color: #22c55e;">
+                <h4>✅ Checklist de Sucesso</h4>
+                <p>Você entendeu a diferença entre escalabilidade vertical e horizontal? Se sim, você está pronto para o relatório do CEO do supermercado.</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-prev" onclick="showStep(3)">← Rever Arquiteturas</button>
+                <button class="btn-next" style="background:#059669;" onclick="location.reload()">Reiniciar Aula</button>
+            </div>
+        </section>
+
+    </article>
+</div>
+
+<script>
+    function showStep(s) {
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById('step' + s).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
